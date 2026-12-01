@@ -1,14 +1,14 @@
 /**
  * Renders the filled Mutual NDA Markdown as a PDF with @react-pdf/renderer.
  *
- * The Markdown is parsed into an mdast tree (with GFM for task lists and
- * tables), and each node type is mapped to react-pdf primitives. This gives a
+ * The Markdown is parsed into an mdast tree (with GFM tables and task lists,
+ * but no bare-URL autolinks), and each node type is mapped to react-pdf primitives. This gives a
  * PDF with real, selectable text built from the same source as the preview.
  */
 import { Document, Font, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 import type { List, ListItem, PhrasingContent, RootContent, Table } from "mdast";
-import remarkGfm from "remark-gfm";
+import remarkNdaGfm from "@/lib/remarkNdaGfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   tableHeader: { fontFamily: "Helvetica-Bold", backgroundColor: "#f4f4f5" },
 });
 
-const markdownParser = unified().use(remarkParse).use(remarkGfm);
+const markdownParser = unified().use(remarkParse).use(remarkNdaGfm);
 
 /** Flags Markdown the PDF can't render, so template changes don't silently lose text. */
 function warnUnsupported(type: string): null {
